@@ -10,14 +10,8 @@ public class BasicShavingTool : MonoBehaviour
     [SerializeField] private float shaveSpeed = 1.2f;
     [SerializeField] private LayerMask shavableLayer = ~0;
 
-    [Header("Speed Upgrade Settings (#20)")]
-    [SerializeField] private float baseShaveSpeed = 1.2f;       // lv 1 speed
-    [SerializeField] private float speedIncreasePerLevel = 0.6f; 
-    [SerializeField] private int currentSpeedLevel = 1;         
-    [SerializeField] private int maxSpeedLevel = 5;             // max lv
-
     [Header("Crosshair UI")]
-    [SerializeField] private bool showCrosshair = false; 
+    [SerializeField] private bool showCrosshair = true;
     [SerializeField] private Color crosshairColor = Color.white;
 
     [Header("Cutting Area Visual Ring")]
@@ -34,9 +28,6 @@ public class BasicShavingTool : MonoBehaviour
     private float feedbackExpiryTime;
 
     // Properties for speed upgrade & external systems
-    public float CurrentShaveSpeed => baseShaveSpeed + ((currentSpeedLevel - 1) * speedIncreasePerLevel);
-    public int CurrentSpeedLevel => currentSpeedLevel;
-    public int MaxSpeedLevel => maxSpeedLevel;
 
     public float ShaveRadius { get => shaveRadius; set => shaveRadius = Mathf.Max(0.01f, value); }
     public float ShaveSpeed { get => shaveSpeed; set => shaveSpeed = Mathf.Max(0f, value); }
@@ -44,7 +35,6 @@ public class BasicShavingTool : MonoBehaviour
 
     private void Start()
     {
-        shaveSpeed = CurrentShaveSpeed;
         if (playerCamera == null) playerCamera = Camera.main;
         FindHairInventory();
         SetupVisualRing();
@@ -103,12 +93,6 @@ public class BasicShavingTool : MonoBehaviour
 
     private void Update()
     {
-        // Shortcut uji coba speed upgrade (#20)
-        if (Input.GetKeyDown(KeyCode.U))
-        {
-            UpgradeShavingSpeed();
-        }
-
         bool isClicking = IsShaveButtonHeld();
         UpdateVisualRing(isClicking);
         if (isClicking) PerformShave();
@@ -200,7 +184,7 @@ public class BasicShavingTool : MonoBehaviour
         IShaveable target = hit.collider.GetComponentInParent<IShaveable>();
         if (target != null)
         {
-            AddHarvestedHair(target.ShaveNearPoint(hit.point, shaveRadius, cut, hairInventory.RemainingCapacity)); 
+            AddHarvestedHair(target.ShaveNearPoint(hit.point, shaveRadius, cut, hairInventory.RemainingCapacity));
             return;
         }
 
@@ -209,27 +193,6 @@ public class BasicShavingTool : MonoBehaviour
         {
             AddHarvestedHair(1);
         }
-    }
-
-    // Public method untuk menaikkan speed (dipanggil dari Shop UI atau tombol U)
-    public bool UpgradeShavingSpeed()
-    {
-        if (currentSpeedLevel >= maxSpeedLevel)
-        {
-            ShowFeedback($"Speed Maxed! (Lv.{currentSpeedLevel})");
-            return false;
-        }
-
-        currentSpeedLevel++;
-        shaveSpeed = CurrentShaveSpeed;
-        ShowFeedback($"Shaving Speed Upgraded! Lv.{currentSpeedLevel} ({CurrentShaveSpeed:F1}x)");
-        return true;
-    }
-
-    public void SetSpeedLevel(int level)
-    {
-        currentSpeedLevel = Mathf.Clamp(level, 1, maxSpeedLevel);
-        shaveSpeed = CurrentShaveSpeed;
     }
 
     private void FindHairInventory()
@@ -270,9 +233,30 @@ public class BasicShavingTool : MonoBehaviour
         feedbackExpiryTime = Time.unscaledTime + 1.8f;
     }
 
+
     private void OnGUI()
     {
-        if (!string.IsNullOrEmpty(feedbackText) && Time.unscaledTime < feedbackExpiryTime)
+        // Display the crosshair when enabled.
+        if (showCrosshair)
+        {
+            const float dotSize = 6f;
+            float dotX = (Screen.width - dotSize) * 0.5f;
+            float dotY = (Screen.height - dotSize) * 0.5f;
+
+            Color previousColor = GUI.color;
+            GUI.color = crosshairColor;
+
+            GUI.Box(
+                new Rect(dotX, dotY, dotSize, dotSize),
+                GUIContent.none
+            );
+
+            GUI.color = previousColor;
+        }
+
+        // Display gameplay feedback independently of the crosshair.
+        if (!string.IsNullOrEmpty(feedbackText) &&
+            Time.unscaledTime < feedbackExpiryTime)
         {
             GUIStyle feedbackStyle = new GUIStyle(GUI.skin.label)
             {
@@ -287,7 +271,12 @@ public class BasicShavingTool : MonoBehaviour
             float x = (Screen.width - panelWidth) * 0.5f;
             float y = Screen.height * 0.5f + 40f;
 
-            GUI.Label(new Rect(x, y, panelWidth, panelHeight), feedbackText, feedbackStyle);
+            GUI.Label(
+                new Rect(x, y, panelWidth, panelHeight),
+                feedbackText,
+                feedbackStyle
+            );
         }
     }
+
 }
