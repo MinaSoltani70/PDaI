@@ -24,8 +24,10 @@ public class BasicShavingTool : MonoBehaviour
     private Material runtimeRingMaterial;
     private HairInventoryManager hairInventory;
     private bool missingInventoryLogged;
-    private string harvestFeedback;
-    private float harvestFeedbackExpiryTime;
+    private string feedbackText;
+    private float feedbackExpiryTime;
+
+    // Properties for speed upgrade & external systems
 
     public float ShaveRadius { get => shaveRadius; set => shaveRadius = Mathf.Max(0.01f, value); }
     public float ShaveSpeed { get => shaveSpeed; set => shaveSpeed = Mathf.Max(0f, value); }
@@ -123,7 +125,10 @@ public class BasicShavingTool : MonoBehaviour
 
             DrawCircleOnSurface(hit.point, hit.normal, shaveRadius);
         }
-        else visualRing.enabled = false;
+        else
+        {
+            visualRing.enabled = false;
+        }
     }
 
     private void DrawCircleOnSurface(Vector3 center, Vector3 normal, float radius)
@@ -153,12 +158,13 @@ public class BasicShavingTool : MonoBehaviour
             return;
         }
 
+        // Integrasi inventory: batalkan jika penuh
         if (hairInventory.IsFull)
         {
-            harvestFeedback = "Inventory full!";
-            harvestFeedbackExpiryTime = Time.unscaledTime + 1.5f;
+            ShowFeedback("Inventory full!");
             return;
         }
+
         if (playerCamera == null)
         {
             playerCamera = Camera.main;
@@ -172,17 +178,21 @@ public class BasicShavingTool : MonoBehaviour
         if (!hasHit) hasHit = Physics.Raycast(ray, out hit, shaveRange, shavableLayer, QueryTriggerInteraction.Ignore);
         if (!hasHit) return;
 
+        // Menggunakan shaveSpeed hasil upgrade (#20) dan sistem upgrade tim
         float cut = shaveSpeed * Time.deltaTime;
 
         IShaveable target = hit.collider.GetComponentInParent<IShaveable>();
         if (target != null)
         {
-            AddHarvestedHair(target.ShaveNearPoint(hit.point, shaveRadius, cut, hairInventory.RemainingCapacity)); 
+            AddHarvestedHair(target.ShaveNearPoint(hit.point, shaveRadius, cut, hairInventory.RemainingCapacity));
             return;
         }
 
         HairStrand strand = hit.collider.GetComponent<HairStrand>();
-        if (strand != null && strand.Shave(cut)) AddHarvestedHair(1);
+        if (strand != null && strand.Shave(cut))
+        {
+            AddHarvestedHair(1);
+        }
     }
 
     private void FindHairInventory()
@@ -214,34 +224,59 @@ public class BasicShavingTool : MonoBehaviour
             return;
         }
 
-        harvestFeedback = amount == 1 ? "+1 Hair" : $"+{amount} Hair";
-        harvestFeedbackExpiryTime = Time.unscaledTime + 1.5f;
+        ShowFeedback(amount == 1 ? "+1 Hair" : $"+{amount} Hair");
     }
+
+    private void ShowFeedback(string message)
+    {
+        feedbackText = message;
+        feedbackExpiryTime = Time.unscaledTime + 1.8f;
+    }
+
 
     private void OnGUI()
     {
-        if (!showCrosshair) return;
+        // Display the crosshair when enabled.
+        if (showCrosshair)
+        {
+            const float dotSize = 6f;
+            float dotX = (Screen.width - dotSize) * 0.5f;
+            float dotY = (Screen.height - dotSize) * 0.5f;
 
-        float dotSize = 6f;
-        float x = (Screen.width - dotSize) * 0.5f;
-        float y = (Screen.height - dotSize) * 0.5f;
+            Color previousColor = GUI.color;
+            GUI.color = crosshairColor;
 
-        Color prevColor = GUI.color;
-        GUI.color = crosshairColor;
-        GUI.Box(new Rect(x, y, dotSize, dotSize), GUIContent.none);
-        GUI.color = prevColor;
+            GUI.Box(
+                new Rect(dotX, dotY, dotSize, dotSize),
+                GUIContent.none
+            );
 
-        if (!string.IsNullOrEmpty(harvestFeedback) && Time.unscaledTime < harvestFeedbackExpiryTime)
+            GUI.color = previousColor;
+        }
+
+        // Display gameplay feedback independently of the crosshair.
+        if (!string.IsNullOrEmpty(feedbackText) &&
+            Time.unscaledTime < feedbackExpiryTime)
         {
             GUIStyle feedbackStyle = new GUIStyle(GUI.skin.label)
             {
                 alignment = TextAnchor.MiddleCenter,
-                fontSize = 24,
+                fontSize = 22,
                 fontStyle = FontStyle.Bold,
-                normal = { textColor = Color.white }
+                normal = { textColor = Color.yellow }
             };
 
-            GUI.Label(new Rect((Screen.width - 220f) * 0.5f, y + 24f, 220f, 36f), harvestFeedback, feedbackStyle);
+            float panelWidth = 400f;
+            float panelHeight = 40f;
+            float x = (Screen.width - panelWidth) * 0.5f;
+            float y = Screen.height * 0.5f + 40f;
+
+            GUI.Label(
+                new Rect(x, y, panelWidth, panelHeight),
+                feedbackText,
+                feedbackStyle
+            );
         }
     }
+
 }
