@@ -4,11 +4,9 @@
 
 ## About the game
 
-**Sleeping Giant** is a single-player incremental game in which the player collects hair from a giant, sells it for coins, and buys upgrades that make collecting hair more efficient. The current project focuses on demonstrating the complete core gameplay loop rather than final artwork or a finished commercial game.
+**Sleeping Giant** is a single-player incremental game in which the player collects hair from a giant, sells it for coins, and buys upgrades that make collecting hair more efficient.
 
 **Core loop:** Shave hair → collect hair → sell hair → earn coins → buy upgrades → repeat.
-
-> **Development status:** Playable MVP prototype. The main development scene is `Assets/Scenes/TestScene.unity`. Features and branches that have not yet been merged into `main` are listed under [Work in progress](#work-in-progress).
 
 ## Current features
 
@@ -72,8 +70,6 @@ The game uses HDRP, so rendering performance and appearance depend on the machin
 | Buy an upgrade | Use the shop UI buttons |
 | Close upgrade shop | `Esc` |
 
-The on-screen **H-key help panel** is implemented in [PR #45](https://github.com/MinaSoltani70/PDaI/pull/45) but is not part of `main` until that PR is merged.
-
 ## Gameplay systems
 
 ### Shaving and hair
@@ -135,25 +131,11 @@ The repository is a **Unity project**, not a precompiled `.exe`. To create a Win
 
 Generated builds under `Builds/` are excluded by `.gitignore` and should not be committed.
 
-A more detailed Windows build guide is being reviewed in [PR #47](https://github.com/MinaSoltani70/PDaI/pull/47). This README does not claim that a release-ready Windows executable has already been published.
-
 ## Testing and verification
 
 The team performs manual testing in Unity to verify gameplay behavior and integration. Tested scenarios include shaving and collecting hair, reaching the inventory limit, purchasing a shaving-speed upgrade, and restoring a purchased upgrade after restarting Play mode.
 
-A separate experiment evaluates hair-rendering feasibility at several densities; the experiment scene, Windows development build profile, and measurements are proposed in [PR #48](https://github.com/MinaSoltani70/PDaI/pull/48). Those experimental assets should not be treated as part of `main` until merged. The results are preliminary and hardware-dependent.
-
 Editor-only test shortcuts in `GameplayHUD` (when the Unity Input System is enabled) include **F1** to add 10 hair and **F2** to add 100 coins. These are development aids, not normal player controls.
-
-## Work in progress
-
-As of **30 November 2026**, these contributions have open pull requests:
-
-- [PR #45 — Player instructions UI and H-key toggle](https://github.com/MinaSoltani70/PDaI/pull/45)
-- [PR #47 — Windows build workflow documentation](https://github.com/MinaSoltani70/PDaI/pull/47)
-- [PR #48 — Hair rendering feasibility experiment](https://github.com/MinaSoltani70/PDaI/pull/48)
-
-Further hair-density optimization, advanced progression, and additional polish can be addressed after the MVP. Check the [Issues](https://github.com/MinaSoltani70/PDaI/issues) and [Pull Requests](https://github.com/MinaSoltani70/PDaI/pulls) pages for the current status.
 
 ## Team and contributions
 
@@ -170,7 +152,4 @@ To contribute, create an issue or choose an assigned task, work on a dedicated b
 
 ---
 
-**Repository:** [MinaSoltani70/PDaI](https://github.com/MinaSoltani70/PDaI)  
-**Project stage:** Playable educational MVP prototype
-
-**Note:** This README reflects the current development stage of the project and may be updated as new features are implemented, technical changes are introduced, and the project progresses toward its final release.
+**Repository:** [MinaSoltani70/PDaI](https://github.com/MinaSoltani70/PDaI)
