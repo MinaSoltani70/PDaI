@@ -1625,6 +1625,7 @@ GameObject:
   - component: {fileID: 353273022}
   - component: {fileID: 353273021}
   - component: {fileID: 353273020}
+  - component: {fileID: 353273023}
   m_Layer: 0
   m_Name: Body_LeftLeg
   m_TagString: Untagged
@@ -1727,6 +1728,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 353273018}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &353273023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 353273018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.06
+  generatedSegments: 4
+  generatedCurve: 0.4
+  density: 150
+  maxBlades: 12000
+  seed: 12345
+  densityMask: {fileID: 2800000, guid: cc53a028f84bd914c9ac94545979141e, type: 3}
+  minHeight: 0.22
+  maxHeight: 0.5
+  maxLean: 25
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &408818338
 GameObject:
   m_ObjectHideFlags: 0
@@ -1979,16 +2020,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
   grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
   bladeMesh: {fileID: 0}
-  generatedWidth: 0.03
+  generatedWidth: 0.065
   generatedSegments: 4
-  generatedCurve: 0.3
-  density: 18
-  maxBlades: 6000
+  generatedCurve: 0.45
+  density: 150
+  maxBlades: 30000
   seed: 12345
-  densityMask: {fileID: 0}
-  minHeight: 0.12
-  maxHeight: 0.3
-  maxLean: 18
+  densityMask: {fileID: 2800000, guid: 9679dba796ddb0547aad7e56bc360476, type: 3}
+  minHeight: 0.25
+  maxHeight: 0.55
+  maxLean: 30
   upAlignment: 0
   minLength: 0.05
   canRegrow: 1
@@ -2157,6 +2198,7 @@ GameObject:
   - component: {fileID: 568733271}
   - component: {fileID: 568733270}
   - component: {fileID: 568733269}
+  - component: {fileID: 568733272}
   m_Layer: 0
   m_Name: Body_LeftArm
   m_TagString: Untagged
@@ -2259,6 +2301,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 568733267}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &568733272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568733267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.055
+  generatedSegments: 4
+  generatedCurve: 0.4
+  density: 120
+  maxBlades: 10000
+  seed: 12345
+  densityMask: {fileID: 0}
+  minHeight: 0.2
+  maxHeight: 0.45
+  maxLean: 25
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &599183328
 GameObject:
   m_ObjectHideFlags: 0
@@ -2271,6 +2353,7 @@ GameObject:
   - component: {fileID: 599183332}
   - component: {fileID: 599183331}
   - component: {fileID: 599183330}
+  - component: {fileID: 599183333}
   m_Layer: 0
   m_Name: Body_RightLeg
   m_TagString: Untagged
@@ -2373,6 +2456,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 599183328}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &599183333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599183328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.06
+  generatedSegments: 4
+  generatedCurve: 0.4
+  density: 150
+  maxBlades: 12000
+  seed: 12345
+  densityMask: {fileID: 2800000, guid: cc53a028f84bd914c9ac94545979141e, type: 3}
+  minHeight: 0.22
+  maxHeight: 0.5
+  maxLean: 25
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &608605522
 GameObject:
   m_ObjectHideFlags: 0
@@ -2774,8 +2897,8 @@ Transform:
   m_GameObject: {fileID: 804849063}
   serializedVersion: 2
   m_LocalRotation: {x: 0.04316788, y: -0.04316788, z: -0.7057879, w: 0.7057879}
-  m_LocalPosition: {x: 6.7, y: 1.7, z: 1.55}
-  m_LocalScale: {x: 3.25, y: 2, z: 3.25}
+  m_LocalPosition: {x: 6.35, y: 1.7, z: 1.55}
+  m_LocalScale: {x: 3.35, y: 1.85, z: 3.35}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2111918833}
@@ -2988,8 +3111,8 @@ Transform:
   m_GameObject: {fileID: 816865987}
   serializedVersion: 2
   m_LocalRotation: {x: -0.043167815, y: 0.043167815, z: -0.7057879, w: 0.7057879}
-  m_LocalPosition: {x: 6.7, y: 1.7, z: -1.55}
-  m_LocalScale: {x: 3.25, y: 2, z: 3.25}
+  m_LocalPosition: {x: 6.35, y: 1.7, z: -1.55}
+  m_LocalScale: {x: 3.35, y: 1.85, z: 3.35}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2111918833}
@@ -3063,6 +3186,7 @@ GameObject:
   - component: {fileID: 927516663}
   - component: {fileID: 927516662}
   - component: {fileID: 927516661}
+  - component: {fileID: 927516664}
   m_Layer: 0
   m_Name: Body_Head
   m_TagString: Untagged
@@ -3078,13 +3202,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 927516659}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -6.5, y: 2, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2111918833}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!135 &927516661
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3163,6 +3287,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 927516659}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &927516664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 927516659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.09
+  generatedSegments: 4
+  generatedCurve: 0.45
+  density: 250
+  maxBlades: 20000
+  seed: 12345
+  densityMask: {fileID: 2800000, guid: e4bff03130374a74495f9614c03a0638, type: 3}
+  minHeight: 0.6
+  maxHeight: 1.1
+  maxLean: 20
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &946163643
 GameObject:
   m_ObjectHideFlags: 0
@@ -3363,6 +3527,7 @@ GameObject:
   - component: {fileID: 1056324627}
   - component: {fileID: 1056324626}
   - component: {fileID: 1056324625}
+  - component: {fileID: 1056324628}
   m_Layer: 0
   m_Name: Body_RightArm
   m_TagString: Untagged
@@ -3465,6 +3630,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1056324623}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1056324628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056324623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.055
+  generatedSegments: 4
+  generatedCurve: 0.4
+  density: 120
+  maxBlades: 10000
+  seed: 12345
+  densityMask: {fileID: 0}
+  minHeight: 0.2
+  maxHeight: 0.45
+  maxLean: 25
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &1071645672
 GameObject:
   m_ObjectHideFlags: 0
@@ -4373,6 +4578,7 @@ GameObject:
   - component: {fileID: 1575470847}
   - component: {fileID: 1575470846}
   - component: {fileID: 1575470845}
+  - component: {fileID: 1575470848}
   m_Layer: 0
   m_Name: Body_RightHand
   m_TagString: Untagged
@@ -4473,6 +4679,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1575470843}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1575470848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575470843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.025
+  generatedSegments: 4
+  generatedCurve: 0.3
+  density: 25
+  maxBlades: 2000
+  seed: 12345
+  densityMask: {fileID: 0}
+  minHeight: 0.15
+  maxHeight: 0.3
+  maxLean: 20
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &1610324852
 GameObject:
   m_ObjectHideFlags: 0
@@ -4609,6 +4855,7 @@ GameObject:
   - component: {fileID: 1641892171}
   - component: {fileID: 1641892170}
   - component: {fileID: 1641892169}
+  - component: {fileID: 1641892172}
   m_Layer: 0
   m_Name: Body_LeftHand
   m_TagString: Untagged
@@ -4709,6 +4956,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1641892167}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1641892172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1641892167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.025
+  generatedSegments: 4
+  generatedCurve: 0.3
+  density: 25
+  maxBlades: 2000
+  seed: 12345
+  densityMask: {fileID: 0}
+  minHeight: 0.15
+  maxHeight: 0.3
+  maxLean: 20
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &1643133903
 GameObject:
   m_ObjectHideFlags: 0
@@ -5591,7 +5878,7 @@ Transform:
   m_GameObject: {fileID: 1714869652}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.5, z: 0.25}
+  m_LocalPosition: {x: 0, y: 2.77, z: 0.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5609,6 +5896,7 @@ GameObject:
   - component: {fileID: 1772854389}
   - component: {fileID: 1772854388}
   - component: {fileID: 1772854387}
+  - component: {fileID: 1772854390}
   m_Layer: 0
   m_Name: Body_LeftFoot
   m_TagString: Untagged
@@ -5709,6 +5997,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1772854385}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1772854390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1772854385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.025
+  generatedSegments: 4
+  generatedCurve: 0.3
+  density: 25
+  maxBlades: 2000
+  seed: 12345
+  densityMask: {fileID: 0}
+  minHeight: 0.15
+  maxHeight: 0.3
+  maxLean: 20
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &1834858720
 GameObject:
   m_ObjectHideFlags: 0
@@ -5753,6 +6081,7 @@ GameObject:
   - component: {fileID: 1872981204}
   - component: {fileID: 1872981203}
   - component: {fileID: 1872981202}
+  - component: {fileID: 1872981205}
   m_Layer: 0
   m_Name: Body_RightFoot
   m_TagString: Untagged
@@ -5853,6 +6182,46 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1872981200}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1872981205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872981200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16b3d4c7e999dff4983f0f5274a5e7d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiantGrass.GrassSpawner
+  grassMaterial: {fileID: 2100000, guid: 7603e190c0475c64491d989c90bb6484, type: 2}
+  bladeMesh: {fileID: 0}
+  generatedWidth: 0.025
+  generatedSegments: 4
+  generatedCurve: 0.3
+  density: 25
+  maxBlades: 2000
+  seed: 12345
+  densityMask: {fileID: 0}
+  minHeight: 0.15
+  maxHeight: 0.3
+  maxLean: 20
+  upAlignment: 0
+  minLength: 0.05
+  canRegrow: 1
+  regrowthDelay: 30
+  regrowthSpeed: 0.02
+  maxBendAngle: 70
+  bendHoldTime: 3
+  bendPressSpeed: 12
+  bendRecoverSpeed: 1
+  castShadows: 0
+  receiveShadows: 1
+  chunkSize: 4
+  maxDrawDistance: 150
+  previewInEditMode: 0
+  hideSourceMesh: 0
+  drawChunkBounds: 0
 --- !u!1 &1898772527
 GameObject:
   m_ObjectHideFlags: 1
@@ -6797,7 +7166,7 @@ Transform:
   m_GameObject: {fileID: 1992104596783126365}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.11639, y: 0, z: -0.08219}
+  m_LocalPosition: {x: -2.11639, y: 19.756771, z: -0.08219}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7070,7 +7439,7 @@ Transform:
   m_GameObject: {fileID: 8762286024510248780}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.11639, y: 1.6540551, z: -0.08219}
+  m_LocalPosition: {x: -2.11639, y: 3.5108252, z: -0.08219}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7141,7 +7510,7 @@ Transform:
   m_GameObject: {fileID: 8616685849467559838}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.11639, y: -0.65677, z: -0.08219}
+  m_LocalPosition: {x: -2.11639, y: 1.2, z: -0.08219}
   m_LocalScale: {x: 1.6806, y: 1.6806, z: 1.6806}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7163,9 +7532,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicShavingTool
   playerCamera: {fileID: 9005220658418652927}
   shaveRange: 5
-  toolHeadRadius: 0.35
-  shaveRadius: 0.6
-  shaveSpeed: 1.2
+  toolHeadRadius: 0.1
+  shaveRadius: 0.15
+  shaveSpeed: 0.8
   shavableLayer:
     serializedVersion: 2
     m_Bits: 1
@@ -7173,7 +7542,7 @@ MonoBehaviour:
   crosshairColor: {r: 1, g: 1, b: 1, a: 1}
   visualRing: {fileID: 0}
   ringSegments: 40
-  ringLineWidth: 0.03
+  ringLineWidth: 0.015
   ringIdleColor: {r: 1, g: 1, b: 1, a: 1}
   ringCuttingColor: {r: 0.4, g: 1, b: 0.5, a: 1}
 --- !u!114 &8997996947538593063
@@ -7243,7 +7612,7 @@ Transform:
   m_GameObject: {fileID: 9005220658418652925}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.11639, y: 1.6540551, z: -0.08219}
+  m_LocalPosition: {x: -2.11639, y: 3.5108252, z: -0.08219}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7372,9 +7741,9 @@ SceneRoots:
   - {fileID: 612265507}
   - {fileID: 2116215233}
   - {fileID: 408818339}
-  - {fileID: 1042155018}
   - {fileID: 1834858721}
   - {fileID: 1086837689}
   - {fileID: 2077898588}
   - {fileID: 1666096341}
   - {fileID: 29943524}
+  - {fileID: 1042155018}
