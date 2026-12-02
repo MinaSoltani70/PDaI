@@ -6,10 +6,11 @@ using UnityEngine;
 public class UpgradeShopStation : MonoBehaviour
 {
     [Header("Zone")]
-    [SerializeField] private Vector3 interactionZoneSize = new Vector3(3f, 3f, 4f);
+    [SerializeField] private Vector3 stationColliderSize = new Vector3(1.8f, 2.1f, 1.05f);
+    [SerializeField] private Vector3 stationColliderCenter = new Vector3(0f, 1.05f, 0f);
+    [SerializeField, Min(0.5f)] private float interactionRange = 5f;
 
     [Header("Open / close")]
-    [SerializeField] private bool openOnEnter = false;
 #if ENABLE_INPUT_SYSTEM
     [SerializeField] private UnityEngine.InputSystem.Key openKey = UnityEngine.InputSystem.Key.E;
     [SerializeField] private UnityEngine.InputSystem.Key closeKey = UnityEngine.InputSystem.Key.Escape;
@@ -26,27 +27,34 @@ public class UpgradeShopStation : MonoBehaviour
 
     public event Action PlayerEntered;
     public event Action PlayerExited;
+    public event Action AimChanged;
     public event Action Opened;
     public event Action Closed;
     public event Action Changed;
     public event Action<UpgradeDefinition, PurchaseResult, string> PurchaseAttempted;
 
     public bool PlayerInRange { get; private set; }
+    public bool PlayerAimingAtStation { get; private set; }
     public bool IsOpen { get; private set; }
     public int Coins => economy != null ? economy.Coins : 0;
 
     private EconomyManager economy;
     private UpgradeManager upgradeManager;
     private PlayerUIMode playerUIMode;
+    private Camera playerCamera;
+    private Transform playerTransform;
+    private BoxCollider stationCollider;
+    private int playerLayer = -1;
     private readonly List<UpgradeShopEntry> entries = new List<UpgradeShopEntry>();
     private readonly List<Material> createdMaterials = new List<Material>();
 
     private void Awake()
     {
-        BoxCollider zone = GetComponent<BoxCollider>();
-        zone.isTrigger = true;
-        zone.size = interactionZoneSize;
-        zone.center = new Vector3(0f, interactionZoneSize.y * 0.5f, 0f);
+        stationCollider = GetComponent<BoxCollider>();
+        if (stationCollider == null) stationCollider = gameObject.AddComponent<BoxCollider>();
+        stationCollider.isTrigger = false;
+        stationCollider.size = stationColliderSize;
+        stationCollider.center = stationColliderCenter;
         if (buildStandVisuals) CreateStandVisuals();
     }
 
@@ -54,6 +62,7 @@ public class UpgradeShopStation : MonoBehaviour
     {
         economy = FindFirstObjectByType<EconomyManager>();
         upgradeManager = UpgradeManager.Instance;
+        FindPlayer();
 
         if (economy != null) economy.CoinsChanged += OnCoinsChanged;
         if (upgradeManager != null) upgradeManager.UpgradePurchased += OnUpgradePurchased;
@@ -72,19 +81,25 @@ public class UpgradeShopStation : MonoBehaviour
 
     private void OnDisable() => Close();
 
-    private void OnValidate() => interactionZoneSize = Vector3.Max(interactionZoneSize, new Vector3(0.5f, 0.5f, 0.5f));
+    private void OnValidate()
+    {
+        stationColliderSize = Vector3.Max(stationColliderSize, new Vector3(0.5f, 0.5f, 0.5f));
+        interactionRange = Mathf.Max(0.5f, interactionRange);
+    }
 
     private void Update()
     {
+        RefreshPlayerRange();
         if (!PlayerInRange) return;
+        SetAiming(IsAimedAtStation());
 
         if (!IsOpen)
         {
-            if (!openOnEnter && WasPressed(openKey)) Open();
+            if (PlayerAimingAtStation && WasPressed(openKey)) Open();
             return;
         }
 
-        if (WasPressed(closeKey) || (!openOnEnter && WasPressed(openKey)))
+        if (WasPressed(closeKey) || (PlayerAimingAtStation && WasPressed(openKey)))
         {
             Close();
             return;
@@ -95,7 +110,7 @@ public class UpgradeShopStation : MonoBehaviour
 
     public void Open()
     {
-        if (IsOpen || !PlayerInRange) return;
+        if (IsOpen || !PlayerInRange || !PlayerAimingAtStation) return;
         IsOpen = true;
         if (usePlayerUIMode && playerUIMode != null) playerUIMode.EnterUI();
         Opened?.Invoke();
@@ -193,27 +208,71 @@ public class UpgradeShopStation : MonoBehaviour
 
     private void RaiseChanged() => Changed?.Invoke();
 
-    private void OnTriggerEnter(Collider other) => HandleEnter(other);
-    private void OnTriggerStay(Collider other) => HandleEnter(other);
-
-    private void OnTriggerExit(Collider other)
+    private void RefreshPlayerRange()
     {
-        if (!IsPlayer(other) || !PlayerInRange) return;
+        if (playerTransform == null) FindPlayer();
+
+        bool inRange = playerTransform != null &&
+            Vector3.ProjectOnPlane(playerTransform.position - transform.position, Vector3.up).sqrMagnitude <= interactionRange * interactionRange;
+        if (inRange == PlayerInRange) return;
+
+        if (inRange)
+        {
+            PlayerInRange = true;
+            SetAiming(IsAimedAtStation());
+            PlayerEntered?.Invoke();
+            return;
+        }
+
         Close();
         PlayerInRange = false;
+        SetAiming(false);
         PlayerExited?.Invoke();
     }
 
-    private void HandleEnter(Collider other)
+    private void FindPlayer()
     {
-        if (PlayerInRange || !IsPlayer(other)) return;
-        PlayerInRange = true;
-        playerUIMode = other.GetComponentInParent<PlayerUIMode>();
-        PlayerEntered?.Invoke();
-        if (openOnEnter) Open();
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null) return;
+
+        playerTransform = player.transform;
+        playerUIMode = player.GetComponent<PlayerUIMode>();
+        playerLayer = player.layer;
+        playerCamera = player.GetComponentInChildren<Camera>(true);
+        if (playerCamera == null) playerCamera = Camera.main;
     }
 
-    private static bool IsPlayer(Collider other) => other.CompareTag("Player") || other.transform.root.CompareTag("Player");
+    private bool IsAimedAtStation()
+    {
+        if (playerCamera == null) playerCamera = Camera.main;
+        if (playerCamera == null) return false;
+
+        if (stationCollider == null) stationCollider = GetComponent<BoxCollider>();
+        if (stationCollider == null) return false;
+
+        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        if (!stationCollider.bounds.IntersectRay(ray, out float stationDistance) || stationDistance > interactionRange) return false;
+
+        int layerMask = playerLayer >= 0 ? ~(1 << playerLayer) : Physics.DefaultRaycastLayers;
+        RaycastHit[] hits = Physics.RaycastAll(ray, interactionRange, layerMask, QueryTriggerInteraction.Ignore);
+        float nearestHitDistance = float.PositiveInfinity;
+        bool nearestHitIsStation = false;
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.distance >= nearestHitDistance) continue;
+            nearestHitDistance = hit.distance;
+            nearestHitIsStation = hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform);
+        }
+
+        return nearestHitIsStation || nearestHitDistance >= stationDistance - 0.02f;
+    }
+
+    private void SetAiming(bool isAiming)
+    {
+        if (PlayerAimingAtStation == isAiming) return;
+        PlayerAimingAtStation = isAiming;
+        AimChanged?.Invoke();
+    }
 
     private void CreateStandVisuals()
     {
