@@ -60,6 +60,7 @@ public sealed class HairSellingStation : MonoBehaviour
 
     private void Update()
     {
+        
         if (playerTransform == null) FindPlayer();
         playerInRange = playerTransform != null &&
             Vector3.ProjectOnPlane(playerTransform.position - transform.position, Vector3.up).sqrMagnitude <= interactionRange * interactionRange;
