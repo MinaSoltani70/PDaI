@@ -471,8 +471,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a137e479743104a4e8737f15475c457e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeShopStation
-  interactionZoneSize: {x: 3, y: 3, z: 3}
-  openOnEnter: 1
   openKey: 19
   closeKey: 60
   buildStandVisuals: 1
@@ -3080,7 +3078,7 @@ MonoBehaviour:
   panel: {fileID: 167398681}
   openPrompt: {fileID: 1199312254}
   listParent: {fileID: 1958627533}
-  rowPrefab: {fileID: 5258693944722153579, guid: 4e385030f60b9e845bdbaf58a0363230, type: 3}
+  titleText: {fileID: 1643133905}
   coinsText: {fileID: 122924735}
   messageText: {fileID: 19754622}
   messageDuration: 2.5
@@ -3398,8 +3396,7 @@ MonoBehaviour:
 
     E - Sell hair at the selling station
 
-    Visit
-    the Upgrade Station to buy upgrades
+    Aim at the Upgrade Station and press E to open the shop.
 
 
     Press H to close this panel.
@@ -3839,7 +3836,6 @@ MonoBehaviour:
   coinsPerHairUnit: 1
   interactionKey: 101
   interactionInputKey: 19
-  interactionZoneSize: {x: 5, y: 3, z: 5}
   feedbackDuration: 3
 --- !u!65 &1109274100
 BoxCollider:
@@ -5053,8 +5049,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Upgrades (Scroll to see all Upgrades, it's just a test UI, in future we 
-    will change to the Nodes)
+  m_text: SHOP
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

@@ -12,23 +12,32 @@ public sealed class HairSellingStation : MonoBehaviour
 #endif
 
     [Header("Interaction")]
-    [SerializeField] private Vector3 interactionZoneSize = new Vector3(5f, 3f, 5f);
+    [SerializeField] private Vector3 stationColliderSize = new Vector3(1.8f, 2.1f, 1.05f);
+    [SerializeField] private Vector3 stationColliderCenter = new Vector3(0f, 1.05f, 0f);
+    [SerializeField, Min(0.5f)] private float interactionRange = 5f;
     [SerializeField] private float feedbackDuration = 3f;
 
     private HairInventoryManager hairInventory;
     private EconomyManager economyManager;
     private bool playerInRange;
+    private bool playerAimingAtStation;
+    private Camera playerCamera;
+    private Transform playerTransform;
+    private BoxCollider stationCollider;
+    private int playerLayer = -1;
     private string feedbackMessage;
     private float feedbackExpiryTime;
     private readonly List<Material> createdMaterials = new List<Material>();
 
     private void Awake()
     {
-        BoxCollider interactionZone = GetComponent<BoxCollider>();
-        interactionZone.isTrigger = true;
-        interactionZone.size = interactionZoneSize;
-        interactionZone.center = new Vector3(0f, interactionZoneSize.y * 0.5f, 0f);
+        stationCollider = GetComponent<BoxCollider>();
+        if (stationCollider == null) stationCollider = gameObject.AddComponent<BoxCollider>();
+        stationCollider.isTrigger = false;
+        stationCollider.size = stationColliderSize;
+        stationCollider.center = stationColliderCenter;
 
+        FindPlayer();
         hairInventory = FindFirstObjectByType<HairInventoryManager>();
         economyManager = FindFirstObjectByType<EconomyManager>();
         CreateStationVisuals();
@@ -44,15 +53,18 @@ public sealed class HairSellingStation : MonoBehaviour
     private void OnValidate()
     {
         coinsPerHairUnit = Mathf.Max(1, coinsPerHairUnit);
-        interactionZoneSize.x = Mathf.Max(0.5f, interactionZoneSize.x);
-        interactionZoneSize.y = Mathf.Max(0.5f, interactionZoneSize.y);
-        interactionZoneSize.z = Mathf.Max(0.5f, interactionZoneSize.z);
+        stationColliderSize = Vector3.Max(stationColliderSize, new Vector3(0.5f, 0.5f, 0.5f));
+        interactionRange = Mathf.Max(0.5f, interactionRange);
         feedbackDuration = Mathf.Max(0.1f, feedbackDuration);
     }
 
     private void Update()
     {
-        if (playerInRange && IsInteractionPressed()) SellAllHair();
+        if (playerTransform == null) FindPlayer();
+        playerInRange = playerTransform != null &&
+            Vector3.ProjectOnPlane(playerTransform.position - transform.position, Vector3.up).sqrMagnitude <= interactionRange * interactionRange;
+        playerAimingAtStation = playerInRange && IsAimedAtStation();
+        if (playerAimingAtStation && IsInteractionPressed()) SellAllHair();
     }
 
     private bool IsInteractionPressed()
@@ -77,22 +89,41 @@ public sealed class HairSellingStation : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void FindPlayer()
     {
-        if (IsPlayer(other)) playerInRange = true;
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null) return;
+
+        playerTransform = player.transform;
+        playerLayer = player.layer;
+        playerCamera = player.GetComponentInChildren<Camera>(true);
+        if (playerCamera == null) playerCamera = Camera.main;
     }
 
-    private void OnTriggerExit(Collider other)
+    private bool IsAimedAtStation()
     {
-        if (IsPlayer(other)) playerInRange = false;
-    }
+        if (playerCamera == null) playerCamera = Camera.main;
+        if (playerCamera == null) return false;
 
-    private void OnTriggerStay(Collider other)
-    {
-        if (IsPlayer(other)) playerInRange = true;
-    }
+        if (stationCollider == null) stationCollider = GetComponent<BoxCollider>();
+        if (stationCollider == null) return false;
 
-    private bool IsPlayer(Collider other) => other.CompareTag("Player") || other.transform.root.CompareTag("Player");
+        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        if (!stationCollider.bounds.IntersectRay(ray, out float stationDistance) || stationDistance > interactionRange) return false;
+
+        int layerMask = playerLayer >= 0 ? ~(1 << playerLayer) : Physics.DefaultRaycastLayers;
+        RaycastHit[] hits = Physics.RaycastAll(ray, interactionRange, layerMask, QueryTriggerInteraction.Ignore);
+        float nearestHitDistance = float.PositiveInfinity;
+        bool nearestHitIsStation = false;
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.distance >= nearestHitDistance) continue;
+            nearestHitDistance = hit.distance;
+            nearestHitIsStation = hit.collider.transform == transform || hit.collider.transform.IsChildOf(transform);
+        }
+
+        return nearestHitIsStation || nearestHitDistance >= stationDistance - 0.02f;
+    }
 
     private void SellAllHair()
     {
@@ -147,7 +178,7 @@ public sealed class HairSellingStation : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!playerInRange) return;
+        if (!playerInRange || !playerAimingAtStation) return;
 
         int hairUnits = hairInventory != null ? hairInventory.HairUnits : 0;
         int coins = economyManager != null ? economyManager.Coins : 0;

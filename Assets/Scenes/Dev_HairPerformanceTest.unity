@@ -471,8 +471,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a137e479743104a4e8737f15475c457e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeShopStation
-  interactionZoneSize: {x: 3, y: 3, z: 3}
-  openOnEnter: 1
   openKey: 19
   closeKey: 60
   buildStandVisuals: 1
@@ -2099,7 +2097,6 @@ MonoBehaviour:
   coinsPerHairUnit: 1
   interactionKey: 101
   interactionInputKey: 19
-  interactionZoneSize: {x: 5, y: 3, z: 5}
   feedbackDuration: 3
 --- !u!65 &1109274100
 BoxCollider:
