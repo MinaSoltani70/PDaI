@@ -89,6 +89,7 @@ public class UpgradeShopStation : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         RefreshPlayerRange();
         if (!PlayerInRange) return;
         SetAiming(IsAimedAtStation());
