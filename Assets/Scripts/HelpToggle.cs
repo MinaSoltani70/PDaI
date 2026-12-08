@@ -1,40 +1,73 @@
-
 using UnityEngine;
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
-/// <summary>
-/// Toggles the player instructions when H is pressed.
-/// Does not interfere with the mouse cursor or player movement.
-/// </summary>
+[DefaultExecutionOrder(-40)]
 public class HelpToggle : MonoBehaviour
 {
-    [Header("Help UI")]
     [SerializeField] private GameObject instructionsText;
+    [SerializeField] private PlayerUIMode playerUIMode;
+
+    private bool isHelpOpen;
+    private float previousTimeScale;
 
     private void Start()
     {
-        // Hide instructions when the game starts.
         if (instructionsText != null)
             instructionsText.SetActive(false);
     }
 
     private void Update()
     {
-        // Detect the H key using the active input system.
 #if ENABLE_INPUT_SYSTEM
         bool hPressed = Keyboard.current != null &&
-                        Keyboard.current.hKey.wasPressedThisFrame;
+            Keyboard.current.hKey.wasPressedThisFrame;
 #else
         bool hPressed = Input.GetKeyDown(KeyCode.H);
 #endif
 
-        if (!hPressed || instructionsText == null)
+        if (!hPressed || instructionsText == null ||
+            playerUIMode == null)
             return;
 
-        // Show or hide the instructions.
-        instructionsText.SetActive(!instructionsText.activeSelf);
+        if (isHelpOpen)
+        {
+            CloseHelp();
+        }
+        else if (!playerUIMode.InUI && Time.timeScale > 0f)
+        {
+            OpenHelp();
+        }
+    }
+
+    private void OpenHelp()
+    {
+        isHelpOpen = true;
+
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+
+        playerUIMode.EnterUI();
+        instructionsText.SetActive(true);
+    }
+
+    private void CloseHelp()
+    {
+        if (!isHelpOpen)
+            return;
+
+        isHelpOpen = false;
+        instructionsText.SetActive(false);
+
+        Time.timeScale = previousTimeScale;
+        playerUIMode.ExitUI();
+    }
+
+    private void OnDisable()
+    {
+        if (isHelpOpen)
+            CloseHelp();
     }
 }
