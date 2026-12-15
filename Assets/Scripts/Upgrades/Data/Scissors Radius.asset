@@ -20,11 +20,11 @@ MonoBehaviour:
   modifier: 0
   levels:
   - cost: 280
-    value: 1
+    value: 0.26
   - cost: 500
-    value: 1.2
+    value: 0.28
   - cost: 800
-    value: 1.8
+    value: 0.34
   requirements:
   - upgrade: {fileID: 11400000, guid: 97ad9e460831f1f49b8b7db9fc09359c, type: 2}
     minLevel: 3

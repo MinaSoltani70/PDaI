@@ -2020,9 +2020,9 @@ MonoBehaviour:
   generatedWidth: 0.06
   generatedSegments: 4
   generatedCurve: 0.4
-  density: 150
-  maxBlades: 12000
-  seed: 12345
+  density: 450
+  maxBlades: 36000
+  seed: 123456
   densityMask: {fileID: 2800000, guid: cc53a028f84bd914c9ac94545979141e, type: 3}
   minHeight: 0.22
   maxHeight: 0.5
@@ -2298,12 +2298,12 @@ MonoBehaviour:
   generatedWidth: 0.065
   generatedSegments: 4
   generatedCurve: 0.45
-  density: 150
-  maxBlades: 30000
-  seed: 12345
+  density: 400
+  maxBlades: 90000
+  seed: 123456
   densityMask: {fileID: 2800000, guid: 9679dba796ddb0547aad7e56bc360476, type: 3}
-  minHeight: 0.25
-  maxHeight: 0.55
+  minHeight: 0.28
+  maxHeight: 0.6
   maxLean: 30
   upAlignment: 0
   minLength: 0.05
@@ -3077,12 +3077,12 @@ MonoBehaviour:
   generatedWidth: 0.055
   generatedSegments: 4
   generatedCurve: 0.4
-  density: 120
-  maxBlades: 10000
-  seed: 12345
+  density: 360
+  maxBlades: 30000
+  seed: 123456
   densityMask: {fileID: 0}
-  minHeight: 0.2
-  maxHeight: 0.45
+  minHeight: 0.22
+  maxHeight: 0.5
   maxLean: 25
   upAlignment: 0
   minLength: 0.05
@@ -3232,9 +3232,9 @@ MonoBehaviour:
   generatedWidth: 0.06
   generatedSegments: 4
   generatedCurve: 0.4
-  density: 150
-  maxBlades: 12000
-  seed: 12345
+  density: 450
+  maxBlades: 36000
+  seed: 123456
   densityMask: {fileID: 2800000, guid: cc53a028f84bd914c9ac94545979141e, type: 3}
   minHeight: 0.22
   maxHeight: 0.5
@@ -4196,9 +4196,9 @@ MonoBehaviour:
   generatedWidth: 0.09
   generatedSegments: 4
   generatedCurve: 0.45
-  density: 250
-  maxBlades: 20000
-  seed: 12345
+  density: 750
+  maxBlades: 60000
+  seed: 123456
   densityMask: {fileID: 2800000, guid: e4bff03130374a74495f9614c03a0638, type: 3}
   minHeight: 0.6
   maxHeight: 1.1
@@ -4912,12 +4912,12 @@ MonoBehaviour:
   generatedWidth: 0.055
   generatedSegments: 4
   generatedCurve: 0.4
-  density: 120
-  maxBlades: 10000
-  seed: 12345
+  density: 360
+  maxBlades: 30000
+  seed: 123456
   densityMask: {fileID: 0}
-  minHeight: 0.2
-  maxHeight: 0.45
+  minHeight: 0.22
+  maxHeight: 0.5
   maxLean: 25
   upAlignment: 0
   minLength: 0.05
@@ -6250,12 +6250,12 @@ MonoBehaviour:
   generatedWidth: 0.025
   generatedSegments: 4
   generatedCurve: 0.3
-  density: 25
-  maxBlades: 2000
-  seed: 12345
+  density: 75
+  maxBlades: 6000
+  seed: 123456
   densityMask: {fileID: 0}
-  minHeight: 0.15
-  maxHeight: 0.3
+  minHeight: 0.16
+  maxHeight: 0.33
   maxLean: 20
   upAlignment: 0
   minLength: 0.05
@@ -6527,12 +6527,12 @@ MonoBehaviour:
   generatedWidth: 0.025
   generatedSegments: 4
   generatedCurve: 0.3
-  density: 25
-  maxBlades: 2000
-  seed: 12345
+  density: 75
+  maxBlades: 6000
+  seed: 123456
   densityMask: {fileID: 0}
-  minHeight: 0.15
-  maxHeight: 0.3
+  minHeight: 0.16
+  maxHeight: 0.33
   maxLean: 20
   upAlignment: 0
   minLength: 0.05
@@ -7837,12 +7837,12 @@ MonoBehaviour:
   generatedWidth: 0.025
   generatedSegments: 4
   generatedCurve: 0.3
-  density: 25
-  maxBlades: 2000
-  seed: 12345
+  density: 75
+  maxBlades: 6000
+  seed: 123456
   densityMask: {fileID: 0}
-  minHeight: 0.15
-  maxHeight: 0.3
+  minHeight: 0.16
+  maxHeight: 0.33
   maxLean: 20
   upAlignment: 0
   minLength: 0.05
@@ -8022,12 +8022,12 @@ MonoBehaviour:
   generatedWidth: 0.025
   generatedSegments: 4
   generatedCurve: 0.3
-  density: 25
-  maxBlades: 2000
-  seed: 12345
+  density: 75
+  maxBlades: 6000
+  seed: 123456
   densityMask: {fileID: 0}
-  minHeight: 0.15
-  maxHeight: 0.3
+  minHeight: 0.16
+  maxHeight: 0.33
   maxLean: 20
   upAlignment: 0
   minLength: 0.05
@@ -9355,8 +9355,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicShavingTool
   playerCamera: {fileID: 9005220658418652927}
   shaveRange: 5
-  toolHeadRadius: 0.1
-  shaveRadius: 0.15
+  toolHeadRadius: 0.05
+  shaveRadius: 0.08
   shaveSpeed: 0.8
   shavableLayer:
     serializedVersion: 2
@@ -9365,7 +9365,7 @@ MonoBehaviour:
   crosshairColor: {r: 1, g: 1, b: 1, a: 1}
   visualRing: {fileID: 0}
   ringSegments: 40
-  ringLineWidth: 0.015
+  ringLineWidth: 0.008
   ringIdleColor: {r: 1, g: 1, b: 1, a: 1}
   ringCuttingColor: {r: 0.4, g: 1, b: 0.5, a: 1}
 --- !u!114 &8997996947538593063

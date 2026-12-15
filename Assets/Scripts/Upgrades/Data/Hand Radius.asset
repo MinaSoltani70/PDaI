@@ -20,9 +20,9 @@ MonoBehaviour:
   modifier: 0
   levels:
   - cost: 20
-    value: 0.2
+    value: 0.11
   - cost: 60
-    value: 0.4
+    value: 0.13
   - cost: 150
-    value: 0.7
+    value: 0.16
   requirements: []
